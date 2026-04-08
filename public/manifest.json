@@ -1,0 +1,16 @@
+{
+  "name": "Interactive Wall Calendar",
+  "short_name": "Wall Calendar",
+  "description": "A stunning, interactive wall calendar with date range picker, seasonal themes, and integrated notes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0ede6",
+  "theme_color": "#4facfe",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

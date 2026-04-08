@@ -1,0 +1,125 @@
+/* ============================================
+   WallCalendar — Main Container Styles
+   ============================================ */
+
+.calendarPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1100px;
+  margin-bottom: 24px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.todayBtn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 10px 24px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.todayBtn:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+.calendarWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  animation: slideInUp 0.8s ease-out;
+}
+
+.calendarCard {
+  background: var(--bg-calendar);
+  border-radius: 12px;
+  box-shadow: var(--shadow-calendar);
+  overflow: hidden;
+  position: relative;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.calendarBody {
+  display: flex;
+  flex-direction: row;
+}
+
+.leftPanel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Loading ---- */
+.loadingContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-page);
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .calendarBody {
+    flex-direction: column;
+  }
+
+  .calendarPage {
+    padding: 12px;
+  }
+
+  .topBar {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 500px) {
+  .calendarPage {
+    padding: 8px;
+  }
+
+  .topBar {
+    margin-bottom: 12px;
+  }
+
+  .todayBtn {
+    font-size: 0.75rem;
+    padding: 8px 16px;
+  }
+}

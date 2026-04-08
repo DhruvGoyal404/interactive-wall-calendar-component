@@ -1,0 +1,67 @@
+/* ============================================
+   MiniCalendar — Compact prev/next month view
+   ============================================ */
+
+.miniCalendarRow {
+  display: flex;
+  gap: 16px;
+}
+
+.miniCal {
+  flex: 1;
+}
+
+.miniTitle {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.miniHeaders {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 2px;
+}
+
+.miniHeader {
+  text-align: center;
+  font-size: 0.55rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.miniHeader.miniWeekend {
+  color: var(--text-weekend);
+  opacity: 0.6;
+}
+
+.miniGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.miniDay {
+  text-align: center;
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 2px 0;
+  line-height: 1.5;
+}
+
+.miniOther {
+  visibility: hidden;
+}
+
+.miniToday {
+  background: var(--accent);
+  color: white;
+  border-radius: 3px;
+  font-weight: 700;
+}

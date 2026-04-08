@@ -1,0 +1,185 @@
+/* ============================================
+   HeroPanel — Image + Month title + Flip animation
+   ============================================ */
+
+.heroPanelWrapper {
+  position: relative;
+  perspective: 1200px;
+}
+
+.heroPanel {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.heroPanel.flipping {
+  animation: flipPage 0.7s ease-in-out;
+}
+
+.heroPanel.flipPrev {
+  animation-direction: reverse;
+}
+
+.heroImage {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.heroPanel:hover .image {
+  transform: scale(1.02);
+}
+
+/* Geometric accent shape */
+.accentOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  pointer-events: none;
+}
+
+.chevronSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Month/Year title */
+.titleOverlay {
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+  text-align: right;
+  color: white;
+  z-index: 2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.yearLabel {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  opacity: 0.9;
+  display: block;
+}
+
+.monthLabel {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* Navigation buttons */
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+.navBtn:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.navPrev {
+  left: 12px;
+}
+
+.navNext {
+  right: 12px;
+}
+
+[data-theme='dark'] .navBtn {
+  background: rgba(30, 33, 48, 0.85);
+  color: #e8e8ec;
+}
+
+[data-theme='dark'] .navBtn:hover {
+  background: rgba(40, 44, 62, 0.95);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 700px) {
+  .heroImage {
+    height: 220px;
+  }
+
+  .monthLabel {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+  }
+
+  .yearLabel {
+    font-size: 0.85rem;
+  }
+
+  .titleOverlay {
+    bottom: 15px;
+    right: 20px;
+  }
+
+  .navBtn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 450px) {
+  .heroImage {
+    height: 180px;
+  }
+
+  .monthLabel {
+    font-size: 1.4rem;
+  }
+
+  .yearLabel {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+
+  .navBtn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .navPrev {
+    left: 8px;
+  }
+
+  .navNext {
+    right: 8px;
+  }
+}

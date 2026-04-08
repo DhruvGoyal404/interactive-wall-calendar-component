@@ -1,0 +1,372 @@
+/* ============================================
+   NotesPanel — Sidebar notes area
+   ============================================ */
+
+.notesPanel {
+  width: 320px;
+  min-width: 320px;
+  max-height: calc(100vh - 80px);
+  border-left: 1px solid var(--border-color);
+  background: var(--bg-notes);
+  display: flex;
+  flex-direction: column;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+/* Mobile toggle (hidden on desktop) */
+.mobileToggle {
+  display: none;
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--bg-paper);
+  border: none;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s ease;
+}
+
+.mobileToggle:hover {
+  background: var(--border-light);
+}
+
+.toggleIcon {
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+}
+
+.badge {
+  margin-left: auto;
+  background: var(--accent);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+
+.notesPanelInner {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- Header ---- */
+.notesHeader {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.notesTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ---- Sections ---- */
+.section {
+  margin-bottom: 20px;
+}
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.sectionIcon {
+  font-size: 0.85rem;
+}
+
+/* ---- Textarea with lined paper effect ---- */
+.textareaWrapper {
+  position: relative;
+}
+
+.textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-notes);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  resize: vertical;
+  min-height: 100px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--range-bg);
+}
+
+.textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.paperLines {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  z-index: 0;
+}
+
+.paperLine {
+  height: 1px;
+  background: var(--bg-notes-line);
+  opacity: 0.5;
+}
+
+/* ---- Range info ---- */
+.rangeInfo {
+  animation: slideInUp 0.3s ease-out;
+}
+
+.rangeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--range-bg);
+  border: 1px solid var(--range-border);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  margin-bottom: 12px;
+}
+
+[data-theme='dark'] .rangeBadge {
+  color: var(--accent-light);
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clearBtn:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* ---- Range note input ---- */
+.rangeNoteInput {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-calendar);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--range-bg);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.addBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addBtn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.addBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---- Hint ---- */
+.hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ---- Saved notes ---- */
+.savedNotes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.savedNote {
+  position: relative;
+  padding: 12px;
+  background: var(--note-sticker);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px var(--note-sticker-shadow);
+  transition: transform 0.2s ease;
+}
+
+.savedNote:hover {
+  transform: translateY(-1px);
+}
+
+.savedNoteRange {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+[data-theme='dark'] .savedNoteRange {
+  color: var(--accent);
+}
+
+.savedNoteText {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.deleteNoteBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  padding: 2px;
+}
+
+.savedNote:hover .deleteNoteBtn {
+  opacity: 0.6;
+}
+
+.deleteNoteBtn:hover {
+  opacity: 1 !important;
+}
+
+/* ---- Mini Calendar Section ---- */
+.miniCalSection {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .notesPanel {
+    width: 100%;
+    min-width: unset;
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .mobileToggle {
+    display: flex;
+  }
+
+  .notesPanelInner {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 20px;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .notesPanelInner.expanded {
+    max-height: 800px;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .miniCalSection {
+    display: none;
+  }
+}
+
+@media (max-width: 450px) {
+  .notesPanelInner {
+    padding: 0 14px;
+  }
+
+  .notesPanelInner.expanded {
+    padding: 14px;
+  }
+
+  .mobileToggle {
+    padding: 12px 14px;
+    font-size: 0.82rem;
+  }
+
+  .textarea {
+    font-size: 0.8rem;
+  }
+
+  .input {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+  }
+}
